@@ -5,11 +5,13 @@ import router from './router';
 import './index.css';
 import './editorial.css';
 import { useAuthStore } from './stores/auth';
+import { installVoiceDictation } from './voiceDictation';
 
 const app = createApp(App);
 const pinia = createPinia();
 
 app.use(pinia);
+installVoiceDictation();
 
 // Initialize authentication state before mounting the app
 const authStore = useAuthStore();

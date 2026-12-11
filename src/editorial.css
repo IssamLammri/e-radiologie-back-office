@@ -121,6 +121,19 @@
   outline: none;
   min-height: 150px;
 }
+.bo-rich-source {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  padding: 16px;
+  resize: vertical;
+  outline: none;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.rich-content table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+.rich-content th, .rich-content td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
 .rich-content {
   color: #334155;
   line-height: 1.7;

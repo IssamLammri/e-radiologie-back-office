@@ -13,6 +13,7 @@ import {
 import { modalitiesApi } from "../../api/modalitiesApi";
 import RichTextEditor from "../../components/editorial/RichTextEditor.vue";
 import MediaField from "../../components/editorial/MediaField.vue";
+import DemsImagesField from "../../components/editorial/DemsImagesField.vue";
 import CourseSectionEditor from "../../components/editorial/CourseSectionEditor.vue";
 import SortableList from "../../components/editorial/SortableList.vue";
 import DragHandle from "../../components/editorial/DragHandle.vue";
@@ -37,8 +38,11 @@ const form = ref<{
   indications: "",
   specialtyId: null,
   rules: [],
+  rulesMode: "STRUCTURED",
+  rulesHtml: "",
   title: "",
   imagePath: "",
+  imagePaths: [],
   authorName: "",
   institution: "",
   sections: [],
@@ -93,6 +97,8 @@ function payload() {
       "indications",
       "specialtyId",
       "rules",
+      "rulesMode",
+      "rulesHtml",
     ],
     courses: [
       "title",
@@ -105,7 +111,7 @@ function payload() {
     "dems-exercises": [
       "name",
       "maskedName",
-      "imagePath",
+      "imagePaths",
       "clinicalPresentation",
       ...answerFields.map(([key]) => key),
     ],
@@ -254,9 +260,8 @@ async function submit() {
               required
               maxlength="255"
               :disabled="readonly" /></label
-          ><MediaField
-            v-model="form.imagePath"
-            label="Image du dossier"
+          ><DemsImagesField
+            v-model="form.imagePaths"
             :readonly="readonly" /><label class="bo-label block"
             >Présentation clinique d’admission (énoncé)<textarea
               v-model="form.clinicalPresentation"
@@ -348,13 +353,18 @@ async function submit() {
       </div>
       <section v-if="resource === 'classifications'" class="bo-panel space-y-4">
         <h2 class="text-lg font-bold">
-          Règles d’évaluation · Ordre d’affichage
+          Règles d’évaluation sémiologiques
         </h2>
-        <p class="text-sm text-slate-500">
+        <div class="flex flex-wrap gap-4" role="radiogroup" aria-label="Mode de saisie des règles">
+          <label class="flex items-center gap-2 text-sm"><input v-model="form.rulesMode" type="radio" value="STRUCTURED" :disabled="readonly" /> Champs structurés</label>
+          <label class="flex items-center gap-2 text-sm"><input v-model="form.rulesMode" type="radio" value="HTML" :disabled="readonly" /> Page HTML avec éditeur visuel</label>
+        </div>
+        <p v-if="form.rulesMode === 'STRUCTURED'" class="text-sm text-slate-500">
           Glissez les règles à l’aide de la poignée pour définir leur ordre
           d’affichage. Vous pouvez aussi utiliser les flèches ou le clavier.
         </p>
         <SortableList
+          v-if="form.rulesMode === 'STRUCTURED'"
           v-model="form.rules"
           label="Règles d’évaluation"
           :readonly="readonly"
@@ -424,7 +434,7 @@ async function submit() {
           </template>
         </SortableList>
         <button
-          v-if="!readonly"
+          v-if="!readonly && form.rulesMode === 'STRUCTURED'"
           type="button"
           class="bo-button secondary"
           @click="
@@ -438,6 +448,10 @@ async function submit() {
         >
           + Ajouter une règle
         </button>
+        <div v-if="form.rulesMode === 'HTML'" class="space-y-2">
+          <p class="text-sm text-slate-500">Collez le HTML dans l’onglet « Code HTML » ou composez la page dans l’éditeur. Les scripts et balises dangereuses sont retirés à l’enregistrement.</p>
+          <RichTextEditor v-model="form.rulesHtml" label="Page des règles d’évaluation" :readonly="readonly" />
+        </div>
       </section>
       <section v-if="resource === 'courses'" class="bo-panel space-y-5">
         <h2 class="text-lg font-bold">Arborescence du cours</h2>
