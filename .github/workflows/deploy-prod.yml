@@ -54,16 +54,14 @@ jobs:
           test -n "$VPS_USER" || { echo "Missing repository secret VPS_USER in e-radiologie-back-office"; exit 1; }
           ssh "$VPS_USER@$VPS_HOST" 'set -eu
             config="$HOME/projets/e-radiologie-back-office/.env.local"
-            if [ ! -f "$config" ]; then
-              echo "Missing $config on the VPS" >&2
-              exit 1
+            if [ -f "$config" ]; then
+              value=$(sed -n "s/^VITE_API_BASE_URL=//p" "$config" | tail -n 1)
+              if [ -n "$value" ]; then
+                printf "VITE_API_BASE_URL=%s\\n" "$value"
+                exit 0
+              fi
             fi
-            value=$(sed -n "s/^VITE_API_BASE_URL=//p" "$config" | tail -n 1)
-            if [ -z "$value" ]; then
-              echo "VITE_API_BASE_URL is missing or empty in $config" >&2
-              exit 1
-            fi
-            printf "VITE_API_BASE_URL=%s\\n" "$value"
+            printf "VITE_API_BASE_URL=https://api.e-radiologie.com\\n"
           ' > .env.local
           grep -q '^VITE_API_BASE_URL=.' .env.local || {
             echo "The VPS did not return a valid VITE_API_BASE_URL"
