@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+.voice-dictation-button {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #0369a1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px #0f172a20;
+}
+.voice-dictation-button[hidden] { display: none; }
+.voice-dictation-button:hover { background: #dbeafe; }
+.voice-dictation-button.is-listening { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
