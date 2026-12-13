@@ -65,6 +65,7 @@ const specialties = ref<any[]>([]),
   exams = ref<any[]>([]);
 const loading = ref(true),
   saving = ref(false),
+  loadError = ref(""),
   error = ref("");
 const isSpecialtyLinked =
   resource === "classifications" || resource === "courses";
@@ -80,9 +81,12 @@ onMounted(async () => {
     if (id) {
       const result = await editorialApi.get(resource, id);
       form.value = { ...form.value, ...result, ...result.answers };
+      if (resource === "dems-exercises" && !form.value.imagePaths.length && result.imagePath) {
+        form.value.imagePaths = [result.imagePath];
+      }
     }
   } catch (e) {
-    error.value = errorMessage(e);
+    loadError.value = errorMessage(e);
   } finally {
     loading.value = false;
   }
@@ -96,9 +100,8 @@ function payload() {
       "description",
       "indications",
       "specialtyId",
-      "rules",
       "rulesMode",
-      "rulesHtml",
+      form.value.rulesMode === "HTML" ? "rulesHtml" : "rules",
     ],
     courses: [
       "title",
@@ -124,9 +127,15 @@ function payload() {
       "conclusionHtml",
     ],
   };
-  return Object.fromEntries(
+  const data = Object.fromEntries(
     keys[resource].map((key) => [key, form.value[key]]),
   );
+  if (resource === "dems-exercises") {
+    data.imagePaths = form.value.imagePaths
+      .map((path: string) => path.trim())
+      .filter(Boolean);
+  }
+  return data;
 }
 async function submit() {
   if (readonly.value || saving.value || pendingUploads.value > 0) return;
@@ -161,10 +170,10 @@ async function submit() {
       >
     </div>
     <p v-if="loading" class="bo-panel text-slate-500">Chargement…</p>
-    <p v-if="error" role="alert" class="bo-error whitespace-pre-wrap">
-      {{ error }}
+    <p v-if="loadError" role="alert" class="bo-error whitespace-pre-wrap">
+      {{ loadError }}
     </p>
-    <form v-if="!loading" @submit.prevent="submit" class="space-y-6">
+    <form v-if="!loading && !loadError" @submit.prevent="submit" class="space-y-6">
       <div class="bo-panel space-y-5">
         <label
           v-if="resource !== 'courses' && resource !== 'report-templates'"
@@ -449,7 +458,7 @@ async function submit() {
           + Ajouter une règle
         </button>
         <div v-if="form.rulesMode === 'HTML'" class="space-y-2">
-          <p class="text-sm text-slate-500">Collez le HTML dans l’onglet « Code HTML » ou composez la page dans l’éditeur. Les scripts et balises dangereuses sont retirés à l’enregistrement.</p>
+          <p class="text-sm text-slate-500">Collez votre contenu dans « Code HTML » ou utilisez l’éditeur visuel. Le texte, les tableaux et les images par URL sont pris en charge. Les scripts et les styles personnalisés sont retirés à l’enregistrement.</p>
           <RichTextEditor v-model="form.rulesHtml" label="Page des règles d’évaluation" :readonly="readonly" />
         </div>
       </section>
@@ -494,6 +503,7 @@ async function submit() {
           + Ajouter une section
         </button>
       </section>
+      <p v-if="error" role="alert" class="bo-error whitespace-pre-wrap">{{ error }}</p>
       <div v-if="!readonly" class="flex justify-end gap-3">
         <RouterLink class="bo-button secondary" :to="`/content/${resource}`"
           >Annuler</RouterLink

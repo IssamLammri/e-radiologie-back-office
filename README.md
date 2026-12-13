@@ -145,9 +145,10 @@ Adapter ensuite les variables d'environnement nécessaires au fonctionnement de 
 Utiliser `.env.local` sur chaque machine pour définir `VITE_API_BASE_URL`.
 Docker laisse Vite charger ce fichier. Pour la production, le workflow récupère
 uniquement cette variable publique dans
-`~/projets/e-radiologie-back-office/.env.local` sur le serveur avant le build.
-Créer ce fichier avant le premier déploiement ; il reste ignoré par Git.
-Une modification exige un nouveau build et la publication du nouveau `dist/`.
+`~/projets/e-radiologie-back-office/.env.local` sur le serveur avant le build,
+si elle est définie. En son absence, l'URL de production
+`https://api.e-radiologie.com` est utilisée. Une modification exige un nouveau
+build et la publication du nouveau `dist/`.
 Éviter les valeurs concurrentes dans `.env.production` ou l'environnement du build,
 qui auraient priorité sur `.env.local`. Aucune clé secrète ne doit être préfixée
 par `VITE_` : ces variables sont visibles dans le navigateur.
