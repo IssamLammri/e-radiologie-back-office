@@ -63,19 +63,19 @@ const handleDelete = async (id: number, name: string) => {
 <template>
   <div class="space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Utilisateurs</h1>
+      <h1 class="bo-page-title">Utilisateurs</h1>
       
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-3">
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <Search class="h-4 w-4 text-slate-400" />
           </div>
-          <input type="text" v-model="searchQuery" placeholder="Rechercher..."
+          <input type="text" v-model="searchQuery" aria-label="Rechercher un utilisateur" placeholder="Rechercher un utilisateur"
                  class="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors" />
         </div>
         
         <RouterLink to="/users/create"
-                    class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors">
+                    class="bo-button">
           <Plus class="h-4 w-4 mr-2" />
           Nouvel utilisateur
         </RouterLink>
@@ -86,18 +86,18 @@ const handleDelete = async (id: number, name: string) => {
       {{ error }}
     </div>
     
-    <div class="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">
+    <div class="bo-table-card">
       <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200">
           <thead class="bg-slate-50">
             <tr>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-600">
                 Utilisateur
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-600">
                 Rôle
               </th>
-              <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-slate-600">
                 Actions
               </th>
             </tr>
