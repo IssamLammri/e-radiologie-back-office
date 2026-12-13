@@ -4,6 +4,11 @@ import { resources } from '../api/editorialApi';
 
 const router = createRouter({
     history: createWebHistory(),
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) return savedPosition;
+        if (to.hash) return { el: to.hash, top: 76 };
+        if (to.path !== from.path) return { top: 0 };
+    },
     routes: [
         {
             path: '/',

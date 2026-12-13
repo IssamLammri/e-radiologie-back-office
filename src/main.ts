@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import router from './router';
 import './index.css';
+import './workspace.css';
 import './editorial.css';
 import { useAuthStore } from './stores/auth';
 import { installVoiceDictation } from './voiceDictation';

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import { Eye, FileSearch, Pencil, Plus, Search, Trash2 } from "lucide-vue-next";
 import {
   editorialApi,
   errorMessage,
@@ -10,6 +11,9 @@ import {
 const route = useRoute();
 const resource = computed(() => route.meta.resource as Resource);
 const config = computed(() => resources[resource.value]);
+const hasRelation = computed(
+  () => !["specialties", "dems-exercises"].includes(resource.value),
+);
 const items = ref<any[]>([]),
   search = ref(""),
   loading = ref(false),
@@ -29,9 +33,29 @@ const filtered = computed(() =>
   items.value.filter((item) =>
     (item.name || item.title || item.label || "")
       .toLocaleLowerCase("fr")
-      .includes(search.value.toLocaleLowerCase("fr")),
+      .includes(search.value.trim().toLocaleLowerCase("fr")),
   ),
 );
+function title(item: any) {
+  return item.name || item.title || item.label;
+}
+function relation(item: any) {
+  return item.specialty?.name || item.modality?.name || item.exam?.name || "";
+}
+function detail(item: any) {
+  switch (resource.value) {
+    case "classifications":
+      return item.type;
+    case "specialties":
+      return `${item.classificationCount} classification(s), ${item.courseCount} cours`;
+    case "dems-exercises":
+      return item.maskedName;
+    case "report-templates":
+      return item.category === "NORMAL" ? "Normal" : "Pathologique";
+    default:
+      return "";
+  }
+}
 async function remove(item: any) {
   if (
     !window.confirm(`Supprimer « ${item.name || item.title || item.label} » ?`)
@@ -51,87 +75,137 @@ watch(resource, () => {
 });
 </script>
 <template>
-  <div class="max-w-6xl mx-auto space-y-6">
-    <div class="flex flex-wrap justify-between items-center gap-4">
-      <div>
-        <p
-          class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-2"
-        >
-          Gestion des contenus
-        </p>
-        <h1 class="text-3xl font-bold text-slate-900">{{ config.label }}</h1>
-      </div>
-      <RouterLink class="bo-button" :to="`/content/${resource}/create`"
-        >+ Créer</RouterLink
-      >
-    </div>
+  <div class="bo-editorial-page">
+    <header class="bo-page-header">
+      <h1 class="bo-page-title">{{ config.label }}</h1>
+      <RouterLink class="bo-button" :to="`/content/${resource}/create`">
+        <Plus :size="18" aria-hidden="true" /> Créer
+      </RouterLink>
+    </header>
     <p v-if="error" role="alert" class="bo-error">{{ error }}</p>
-    <div class="bo-panel">
-      <label class="bo-label"
-        >Rechercher<input
-          class="bo-input mt-2 mb-6"
-          v-model="search"
-          :placeholder="`Rechercher : ${config.label.toLowerCase()}`"
-      /></label>
-      <p v-if="loading" role="status" class="text-slate-500 py-10 text-center">
-        Chargement…
-      </p>
-      <div v-else class="overflow-x-auto">
-        <table class="bo-table">
+
+    <section
+      class="bo-table-card"
+      :aria-label="config.label"
+      :aria-busy="loading"
+    >
+      <div class="bo-list-toolbar">
+        <label class="bo-list-search">
+          <Search :size="17" aria-hidden="true" />
+          <span class="sr-only">Rechercher</span>
+          <input
+            v-model="search"
+            class="bo-input"
+            type="search"
+            placeholder="Rechercher par nom"
+          />
+        </label>
+        <span v-if="!loading" class="bo-list-count" role="status">
+          {{ filtered.length }}
+          {{ filtered.length === 1 ? "résultat" : "résultats" }}
+        </span>
+      </div>
+      <p v-if="loading" role="status" class="bo-list-empty">Chargement…</p>
+      <div v-else-if="!filtered.length" class="bo-list-empty">
+        <FileSearch :size="27" aria-hidden="true" />
+        <p>
+          {{
+            search
+              ? "Aucun résultat pour cette recherche."
+              : "Aucun contenu pour le moment."
+          }}
+        </p>
+        <button
+          v-if="search"
+          type="button"
+          class="bo-button secondary"
+          @click="search = ''"
+        >
+          Effacer la recherche
+        </button>
+      </div>
+      <div v-else class="bo-table-scroll">
+        <table class="bo-table bo-list-table">
           <thead>
             <tr>
-              <th>Nom / titre</th>
-              <th>Rattachement</th>
-              <th>Actions</th>
+              <th scope="col">Nom</th>
+              <th v-if="hasRelation" scope="col" class="bo-list-relation">
+                Rattachement
+              </th>
+              <th
+                v-if="resource === 'classifications'"
+                scope="col"
+                class="bo-list-format"
+              >
+                Format des règles
+              </th>
+              <th scope="col" class="bo-list-actions-head">Actions</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="item in filtered" :key="item.id">
-              <td class="font-semibold">
-                {{ item.name || item.title || item.label
-                }}<small
-                  v-if="item.category"
-                  class="block mt-1 text-slate-400 font-normal"
+              <td>
+                <RouterLink
+                  class="bo-row-title"
+                  :to="`/content/${resource}/${item.id}`"
+                  >{{ title(item) }}</RouterLink
+                >
+                <small v-if="detail(item)" class="bo-row-meta">{{
+                  detail(item)
+                }}</small>
+                <small
+                  v-if="relation(item)"
+                  class="bo-row-meta bo-row-mobile"
+                  >{{ relation(item) }}</small
+                >
+              </td>
+              <td v-if="hasRelation" class="bo-list-relation">
+                {{ relation(item) || "—" }}
+              </td>
+              <td v-if="resource === 'classifications'" class="bo-list-format">
+                <span
+                  :class="[
+                    'bo-format-label',
+                    { 'is-html': item.rulesMode === 'HTML' },
+                  ]"
                   >{{
-                    item.category === "NORMAL" ? "Normal" : "Pathologique"
-                  }}</small
+                    item.rulesMode === "HTML"
+                      ? "Page HTML"
+                      : "Champs structurés"
+                  }}</span
                 >
               </td>
               <td>
-                {{
-                  item.specialty?.name ||
-                  item.modality?.name ||
-                  item.exam?.name ||
-                  "—"
-                }}<small
-                  v-if="resource === 'specialties'"
-                  class="text-slate-400"
-                  >{{ item.classificationCount }} classification(s) ·
-                  {{ item.courseCount }} cours</small
-                >
-              </td>
-              <td>
-                <div class="flex gap-3 text-sm">
+                <div class="bo-list-actions">
                   <RouterLink
-                    class="text-slate-500"
                     :to="`/content/${resource}/${item.id}`"
-                    >Consulter</RouterLink
-                  ><RouterLink
-                    class="text-sky-700"
+                    class="bo-tool"
+                    aria-label="Consulter"
+                    title="Consulter"
+                    ><Eye :size="16" aria-hidden="true"
+                  /></RouterLink>
+                  <RouterLink
                     :to="`/content/${resource}/${item.id}/edit`"
-                    >Modifier</RouterLink
-                  ><button class="text-red-600" @click="remove(item)">
-                    Supprimer
+                    class="bo-tool"
+                    aria-label="Modifier"
+                    title="Modifier"
+                    ><Pencil :size="16" aria-hidden="true"
+                  /></RouterLink>
+                  <button
+                    type="button"
+                    class="bo-tool danger"
+                    aria-label="Supprimer"
+                    title="Supprimer"
+                    @click="remove(item)"
+                  >
+                    <Trash2 :size="16" aria-hidden="true" />
                   </button>
                 </div>
               </td>
             </tr>
           </tbody>
         </table>
-        <p v-if="!filtered.length" class="text-slate-500 text-center py-12">
-          Aucun contenu pour cette sélection.
-        </p>
       </div>
-    </div>
+    </section>
   </div>
 </template>

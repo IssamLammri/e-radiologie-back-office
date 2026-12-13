@@ -218,7 +218,7 @@ const handleSubmit = async () => {
       <RouterLink to="/cases" class="p-2 text-slate-400 hover:text-slate-600 bg-white rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm">
         <ArrowLeft class="h-5 w-5" />
       </RouterLink>
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900">
+      <h1 class="bo-page-title">
         {{ isEditing ? 'Modifier le cas' : 'Créer un cas' }}
       </h1>
       
@@ -246,7 +246,7 @@ const handleSubmit = async () => {
       </div>
 
       <!-- Informations générales -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <section class="bo-panel">
         <h2 class="text-lg font-semibold text-slate-900 mb-6 border-b border-slate-100 pb-2">Informations générales</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -303,7 +303,7 @@ const handleSubmit = async () => {
       </section>
 
       <!-- Patient -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <section class="bo-panel">
         <h2 class="text-lg font-semibold text-slate-900 mb-6 border-b border-slate-100 pb-2">Patient & Contexte</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -327,7 +327,7 @@ const handleSubmit = async () => {
       </section>
 
       <!-- Médias -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <section class="bo-panel">
         <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-2">
           <h2 class="text-lg font-semibold text-slate-900">Médias ({{ media.length }})</h2>
           <button type="button" @click="addMedia" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700">
@@ -399,7 +399,7 @@ const handleSubmit = async () => {
       </section>
 
       <!-- Entraînement & Conclusion -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <section class="bo-panel">
         <h2 class="text-lg font-semibold text-slate-900 mb-6 border-b border-slate-100 pb-2">Entraînement & Conclusion</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -433,7 +433,7 @@ const handleSubmit = async () => {
       </section>
 
       <!-- Références -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <section class="bo-panel">
         <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-2">
           <h2 class="text-lg font-semibold text-slate-900">Références bibliographiques ({{ references.length }})</h2>
           <button type="button" @click="addReference" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700">

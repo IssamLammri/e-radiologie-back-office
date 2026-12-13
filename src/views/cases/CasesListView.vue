@@ -195,11 +195,11 @@ const getCategoryName = (id: number) => {
 <template>
   <div class="space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Cas cliniques</h1>
+      <h1 class="bo-page-title">Cas cliniques</h1>
       
       <div class="flex items-center gap-4">
         <RouterLink to="/cases/create"
-                    class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors">
+                    class="bo-button">
           <Plus class="h-4 w-4 mr-2" />
           Nouveau cas
         </RouterLink>
@@ -216,48 +216,48 @@ const getCategoryName = (id: number) => {
     </div>
     
     <!-- Filters -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-      <div class="relative col-span-1 sm:col-span-2 md:col-span-1">
+    <div class="bo-panel grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+      <div class="relative col-span-1 sm:col-span-2 lg:col-span-1">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <Search class="h-4 w-4 text-slate-400" />
         </div>
-        <input type="text" v-model="filters.search" placeholder="Rechercher..."
+        <input type="text" v-model="filters.search" aria-label="Rechercher un cas clinique" placeholder="Rechercher un cas clinique"
                class="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500" />
       </div>
       
-      <select v-model="filters.modality" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+      <select v-model="filters.modality" aria-label="Modalité" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
         <option value="">Toutes modalités</option>
         <option v-for="m in modalities" :key="m.id" :value="m.id">{{ m.name }}</option>
       </select>
       
-      <select v-model="filters.category" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+      <select v-model="filters.category" aria-label="Catégorie" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
         <option value="">Toutes catégories</option>
         <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
       </select>
       
-      <select v-model="filters.difficulty" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+      <select v-model="filters.difficulty" aria-label="Difficulté" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
         <option value="">Toutes difficultés</option>
         <option v-for="(label, key) in DIFFICULTY_LABELS" :key="key" :value="key">{{ label }}</option>
       </select>
       
-      <select v-model="filters.status" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+      <select v-model="filters.status" aria-label="Statut" class="block w-full py-2 px-3 border border-slate-200 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
         <option value="">Tous statuts</option>
         <option v-for="(label, key) in STATUS_LABELS" :key="key" :value="key">{{ label }}</option>
       </select>
     </div>
     
     <!-- Table -->
-    <div class="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">
+    <div class="bo-table-card">
       <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200">
           <thead class="bg-slate-50">
             <tr>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Titre</th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Modalité / Catégorie</th>
-              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Niveau</th>
-              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Statut</th>
-              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Publication</th>
-              <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-600">Titre</th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-slate-600">Modalité / Catégorie</th>
+              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-600">Niveau</th>
+              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-600">Statut</th>
+              <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-slate-600">Publication</th>
+              <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-slate-600">Actions</th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-slate-200">

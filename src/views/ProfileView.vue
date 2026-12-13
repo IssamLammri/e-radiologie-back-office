@@ -102,12 +102,12 @@ const handlePasswordSubmit = async () => {
 <template>
   <div class="space-y-6 max-w-4xl mx-auto">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Mon Profil</h1>
+      <h1 class="bo-page-title">Mon profil</h1>
     </div>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Informations personnelles -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <div class="bo-panel">
         <h2 class="text-lg font-semibold text-slate-900 mb-6">Informations personnelles</h2>
         
         <div v-if="profileSuccess" class="mb-6 p-4 bg-green-50 text-green-700 rounded-xl text-sm border border-green-100">
@@ -152,7 +152,7 @@ const handlePasswordSubmit = async () => {
       </div>
 
       <!-- Sécurité -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <div class="bo-panel">
         <h2 class="text-lg font-semibold text-slate-900 mb-6">Sécurité</h2>
         
         <div v-if="passwordSuccess" class="mb-6 p-4 bg-green-50 text-green-700 rounded-xl text-sm border border-green-100">
