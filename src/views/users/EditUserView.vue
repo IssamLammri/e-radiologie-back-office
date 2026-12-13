@@ -102,7 +102,7 @@ const handlePasswordSubmit = async () => {
       <RouterLink to="/users" class="p-2 text-slate-400 hover:text-slate-600 bg-white rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors">
         <ArrowLeft class="h-5 w-5" />
       </RouterLink>
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Modifier l'utilisateur</h1>
+      <h1 class="bo-page-title">Modifier l'utilisateur</h1>
     </div>
     
     <div v-if="loading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
@@ -115,7 +115,7 @@ const handlePasswordSubmit = async () => {
       <RouterLink to="/users" class="mt-4 inline-block text-blue-600 font-medium hover:underline">Retour à la liste</RouterLink>
     </div>
 
-    <div v-else class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+    <div v-else class="bo-panel">
       <div v-if="successMessage" class="mb-6 p-4 bg-green-50 text-green-700 rounded-xl text-sm border border-green-100">
         {{ successMessage }}
       </div>
@@ -201,7 +201,7 @@ const handlePasswordSubmit = async () => {
     </div>
 
     <!-- Sécurité (Modification du mot de passe) -->
-    <div v-if="!loading && !globalError" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+    <div v-if="!loading && !globalError" class="bo-panel">
       <h2 class="text-lg font-semibold text-slate-900 mb-6">Sécurité (Changer le mot de passe)</h2>
       
       <div v-if="passwordSuccessMessage" class="mb-6 p-4 bg-green-50 text-green-700 rounded-xl text-sm border border-green-100">
