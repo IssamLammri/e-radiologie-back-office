@@ -115,7 +115,7 @@ function toggleSource() {
       class="bo-rich-toolbar"
     >
       <button
-        v-for="tool in tools"
+        v-for="tool in sourceMode ? [] : tools"
         :key="tool.name"
         type="button"
         @click="tool.action"
@@ -128,7 +128,7 @@ function toggleSource() {
     <textarea v-if="sourceMode" class="bo-rich-source" :aria-label="`Code HTML : ${label}`"
       :value="modelValue" :readonly="readonly" spellcheck="false"
       @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)" />
-    <p v-if="sourceMode && !readonly" class="p-2 text-xs text-slate-500">Le mode visuel prend en charge les éléments courants. Gardez le mode HTML pour conserver les balises ou styles avancés lors de l’édition.</p>
+    <p v-if="sourceMode && !readonly" class="p-2 text-xs text-slate-500">Le mode visuel peut simplifier le balisage. Le HTML est filtré à l’enregistrement.</p>
     <EditorContent v-show="!sourceMode" :editor="editor" />
   </div>
 </template>
